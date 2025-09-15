@@ -7,9 +7,9 @@ namespace basisprogrammering_login
     {
         static void Main(string[] args)
         {
-            // Grøn: Falsk login (if / else)
-            const string DefaultUsername = "student";
-            const string DefaultPassword = "secret";
+            // Red
+            string createdUsername = "student";
+            string createdPassword = "secret";
 
             string selectedLanguage;
 
@@ -32,6 +32,9 @@ namespace basisprogrammering_login
                 string wrongPassOrUsernameText="";
                 string username="";
                 string password="";
+                string createUserNameText = "";
+                string createPasswordText = "";
+                string userCreatedText ="";
                 if (selectedLanguage == "da")
                 {
                     ageText = "skriv din alder: ";
@@ -41,6 +44,9 @@ namespace basisprogrammering_login
                     welcomeText = $"Velkommen, ";
                     wrongPassOrUsernameText ="forkert brugernavn eller password";
                     exitText = "tryk på en knap for at terminere programmet";
+                    createPasswordText = "Skriv dit ønskede password: ";
+                    createUserNameText = "skriv dit ønskede brugernavn: ";
+                    userCreatedText = "bruger oprettet!";
                 }
                 else if (selectedLanguage == "en")
                 {
@@ -50,6 +56,9 @@ namespace basisprogrammering_login
                     passwordText = "Enter Password: ";
                     welcomeText = $"Welcome, ";
                     wrongPassOrUsernameText = "Wrong username or password";
+                    createPasswordText = "Enter your desired password: ";
+                    createUserNameText = "Enter your desired username: ";
+                    userCreatedText = "User created!";
                 }               
                 Console.Write(ageText);
                 int age = int.Parse(Console.ReadLine()!);
@@ -60,13 +69,29 @@ namespace basisprogrammering_login
                 }
                 else
                 {
+
+                    Console.Write(createUserNameText);
+                    createdUsername = Console.ReadLine();
+
+                    Console.Write(createPasswordText);
+                    //hiding password!
+                    Console.ForegroundColor = ConsoleColor.Black;
+
+                    createdPassword = Console.ReadLine();
+                    
+                    Console.ResetColor();
+                    
+                    Console.WriteLine(userCreatedText);
+
                     Console.Write(userNametext);
                     username = Console.ReadLine();
-
+                    
                     Console.Write(passwordText);
+                    //hiding password!
+                    Console.ForegroundColor = ConsoleColor.Black;
                     password = Console.ReadLine();
-
-                    if (username == DefaultUsername && password == DefaultPassword)
+                    Console.ResetColor();
+                    if (username == createdUsername && password == createdPassword)
                     {
                         Console.WriteLine(welcomeText + username);
                     }
