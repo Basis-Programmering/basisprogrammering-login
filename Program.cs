@@ -7,7 +7,7 @@ namespace basisprogrammering_login
     {
         static void Main(string[] args)
         {
-            // Grøn: Falsk login (if / else)
+            // Yellow
             const string DefaultUsername = "student";
             const string DefaultPassword = "secret";
 
